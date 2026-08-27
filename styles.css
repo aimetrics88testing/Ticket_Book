@@ -403,6 +403,10 @@ body {
 }
 
 /* ── Dashboard layout ── */
+body:has(#dashboardView) {
+  background: var(--bg);
+}
+
 #dashboardView {
   display: grid;
   grid-template-columns: 260px 1fr;

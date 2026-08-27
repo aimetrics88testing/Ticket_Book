@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Ticket Book</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="dashboardView" class="view view--active">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="6" fill="#E8FF5A"/>
+          <path d="M12 16h20v2.5H12V16zm0 8h26v2.5H12V24zm0 8h16v2.5H12V32z" fill="#141414"/>
+          <circle cx="34" cy="33" r="5" fill="none" stroke="#141414" stroke-width="2"/>
+        </svg>
+        <span>Ticket Book</span>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Ticket filters">
+        <button type="button" class="nav-item nav-item--active" data-filter="all">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          All tickets
+          <span class="nav-badge" id="navCountAll">0</span>
+        </button>
+        <button type="button" class="nav-item" data-filter="open">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Open
+          <span class="nav-badge" id="navCountOpen">0</span>
+        </button>
+        <button type="button" class="nav-item" data-filter="in-progress">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          In progress
+          <span class="nav-badge" id="navCountProgress">0</span>
+        </button>
+        <button type="button" class="nav-item" data-filter="resolved">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Resolved
+          <span class="nav-badge" id="navCountResolved">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="user-chip">
+          <div class="user-chip__avatar" id="userAvatar">U</div>
+          <div class="user-chip__info">
+            <span class="user-chip__name" id="userName">User</span>
+            <span class="user-chip__email" id="userEmail">user@example.com</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn--ghost btn--full" id="signOutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <main class="dashboard">
+      <header class="dashboard__header">
+        <div class="dashboard__header-left">
+          <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle">All tickets</h1>
+            <p class="dashboard__subtitle" id="pageSubtitle">Overview of your workspace</p>
+          </div>
+        </div>
+        <div class="dashboard__header-actions">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" placeholder="Search tickets…" aria-label="Search tickets">
+          </div>
+          <button type="button" class="btn btn--primary" id="newTicketBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New ticket
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Ticket statistics">
+        <article class="stat-card">
+          <span class="stat-card__label">Total</span>
+          <span class="stat-card__value" id="statTotal">0</span>
+        </article>
+        <article class="stat-card stat-card--open">
+          <span class="stat-card__label">Open</span>
+          <span class="stat-card__value" id="statOpen">0</span>
+        </article>
+        <article class="stat-card stat-card--progress">
+          <span class="stat-card__label">In progress</span>
+          <span class="stat-card__value" id="statProgress">0</span>
+        </article>
+        <article class="stat-card stat-card--resolved">
+          <span class="stat-card__label">Resolved</span>
+          <span class="stat-card__value" id="statResolved">0</span>
+        </article>
+      </section>
+
+      <section class="ticket-board">
+        <div class="ticket-board__toolbar">
+          <label class="select-wrap">
+            <span class="sr-only">Sort by</span>
+            <select id="sortSelect" aria-label="Sort tickets">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="priority">Priority</option>
+            </select>
+          </label>
+        </div>
+        <div class="ticket-list" id="ticketList" role="list"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <h3>No tickets found</h3>
+          <p>Create your first ticket or adjust your filters.</p>
+          <button type="button" class="btn btn--primary" id="emptyNewTicketBtn">Create ticket</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="ticketModal">
+    <form class="modal__form" id="ticketForm" method="dialog">
+      <header class="modal__header">
+        <h2 id="modalTitle">New ticket</h2>
+        <button type="button" class="icon-btn modal__close" id="modalCloseBtn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <input type="hidden" id="ticketId">
+
+        <div class="form-group">
+          <label for="ticketTitle">Title</label>
+          <input type="text" id="ticketTitle" placeholder="Brief summary of the issue" required maxlength="120">
+        </div>
+
+        <div class="form-group">
+          <label for="ticketDescription">Description</label>
+          <textarea id="ticketDescription" rows="4" placeholder="Add details, steps to reproduce, or context…"></textarea>
+        </div>
+
+        <div class="form-row form-row--2col">
+          <div class="form-group">
+            <label for="ticketStatus">Status</label>
+            <select id="ticketStatus" required>
+              <option value="open">Open</option>
+              <option value="in-progress">In progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ticketPriority">Priority</label>
+            <select id="ticketPriority" required>
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ticketAssignee">Assignee</label>
+          <input type="text" id="ticketAssignee" placeholder="Team member name">
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--ghost hidden" id="deleteTicketBtn">Delete</button>
+        <div class="modal__footer-actions">
+          <button type="button" class="btn btn--ghost" id="cancelTicketBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="saveTicketBtn">Save ticket</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
