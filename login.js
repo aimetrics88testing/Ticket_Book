@@ -83,3 +83,9 @@ function validateUser(email, password) {
     errors.password = "Password must be at least 6 characters.";
   }
 }
+
+# Ask the user for their name
+name = input("What is your name? ")
+
+# Print a friendly greeting
+print(f"Hello, {name}! Welcome to coding.")
