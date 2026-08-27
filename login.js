@@ -65,3 +65,21 @@ function validateEmail(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
+
+function validatePassword(password) { 
+  return password.length >= 6;
+}
+
+function validateUser(email, password) {
+  const errors = {};
+  if (!email) {
+    errors.email = "Email is required.";
+  } else if (!validateEmail(email)) {
+    errors.email = "Enter a valid email address.";
+  }
+  if (!password) {
+    errors.password = "Password is required.";
+  } else if (!validatePassword(password)) {
+    errors.password = "Password must be at least 6 characters.";
+  }
+}
