@@ -15,6 +15,17 @@ function clearLoginErrors() {
   formMessage.className = "form-message hidden";
 }
 
+function applyLoginErrors(errors) {
+  if (errors.email) {
+    emailError.textContent = errors.email;
+    emailInput.classList.add("invalid");
+  }
+  if (errors.password) {
+    passwordError.textContent = errors.password;
+    passwordInput.classList.add("invalid");
+  }
+}
+
 if (TicketBook.getSession()?.email) {
   window.location.href = "dashboard.html";
 }
@@ -34,29 +45,12 @@ loginForm.addEventListener("submit", async (event) => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
   const remember = document.getElementById("remember").checked;
-  let isValid = true;
 
-  if (!email) {
-    emailError.textContent = "Email is required.";
-    emailInput.classList.add("invalid");
-    isValid = false;
-  } else if (!TicketBook.validateEmail(email)) {
-    emailError.textContent = "Enter a valid email address.";
-    emailInput.classList.add("invalid");
-    isValid = false;
+  const { isValid, errors } = TicketBook.validateUser(email, password);
+  if (!isValid) {
+    applyLoginErrors(errors);
+    return;
   }
-
-  if (!password) {
-    passwordError.textContent = "Password is required.";
-    passwordInput.classList.add("invalid");
-    isValid = false;
-  } else if (password.length < 6) {
-    passwordError.textContent = "Password must be at least 6 characters.";
-    passwordInput.classList.add("invalid");
-    isValid = false;
-  }
-
-  if (!isValid) return;
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Signing in…";
@@ -66,3 +60,8 @@ loginForm.addEventListener("submit", async (event) => {
   TicketBook.setSession(email, remember);
   window.location.href = "dashboard.html";
 });
+
+function validateEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}

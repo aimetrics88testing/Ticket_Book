@@ -49,6 +49,27 @@ const TicketBook = {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   },
 
+  validateUser(email, password) {
+    const errors = {};
+
+    if (!email) {
+      errors.email = "Email is required.";
+    } else if (!this.validateEmail(email)) {
+      errors.email = "Enter a valid email address.";
+    }
+
+    if (!password) {
+      errors.password = "Password is required.";
+    } else if (password.length < 6) {
+      errors.password = "Password must be at least 6 characters.";
+    }
+
+    return {
+      isValid: Object.keys(errors).length === 0,
+      errors,
+    };
+  },
+
   getInitials(email) {
     const name = email.split("@")[0];
     const parts = name.split(/[._-]/);
