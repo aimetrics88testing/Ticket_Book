@@ -11,7 +11,7 @@
 </head>
 <body>
   <div id="loginView" class="view view--active">
-    <section class="login-hero" aria-hidden="true">
+    <section class="login-hero">
       <div class="login-hero__content">
         <div class="brand-mark">
           <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -96,6 +96,33 @@
           <button type="submit" class="btn btn--primary btn--full" id="submitBtn">Sign in</button>
           <p class="form-message hidden" id="formMessage" role="status"></p>
         </form>
+
+        <section class="login-quickstart" aria-label="Getting started">
+          <h2 class="login-quickstart__title">Getting started</h2>
+          <ol class="login-quickstart__steps">
+            <li class="login-quickstart__step">
+              <span class="login-quickstart__num">1</span>
+              <div>
+                <strong>Sign in</strong>
+                <p>Use your work email and password to access your workspace.</p>
+              </div>
+            </li>
+            <li class="login-quickstart__step">
+              <span class="login-quickstart__num">2</span>
+              <div>
+                <strong>Review your queue</strong>
+                <p>Filter open, in-progress, and resolved tickets from the sidebar.</p>
+              </div>
+            </li>
+            <li class="login-quickstart__step">
+              <span class="login-quickstart__num">3</span>
+              <div>
+                <strong>Create or update tickets</strong>
+                <p>Add new issues, assign teammates, and track progress to resolution.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
 
         <footer class="login-panel__footer">
           <p>No account? <button type="button" class="link-btn">Contact admin</button></p>
