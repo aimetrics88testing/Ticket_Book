@@ -109,15 +109,13 @@ function renderTickets() {
     .map(
       (ticket) => `
     <article class="ticket-card ticket-card--${ticket.priority}" role="listitem" data-id="${ticket.id}">
-      <div class="ticket-card__main">
-        <div class="ticket-card__top">
-          <span class="ticket-card__id">${ticket.id}</span>
-          <span class="badge badge--${ticket.priority}">${ticket.priority}</span>
-        </div>
-        <h3 class="ticket-card__title">${TicketBook.escapeHtml(ticket.title)}</h3>
-        <p class="ticket-card__desc">${TicketBook.escapeHtml(ticket.description)}</p>
+      <div class="ticket-card__top">
+        <span class="ticket-card__id">${ticket.id}</span>
+        <span class="badge badge--${ticket.priority}">${ticket.priority}</span>
       </div>
-      <div class="ticket-card__meta">
+      <h3 class="ticket-card__title">${TicketBook.escapeHtml(ticket.title)}</h3>
+      <p class="ticket-card__desc">${TicketBook.escapeHtml(ticket.description)}</p>
+      <div class="ticket-card__footer">
         <span class="badge badge--status badge--${ticket.status.replace("-", "")}">${TicketBook.statusLabel(ticket.status)}</span>
         ${ticket.assignee ? `<span class="ticket-card__assignee">${TicketBook.escapeHtml(ticket.assignee)}</span>` : ""}
         <span class="ticket-card__date">${TicketBook.formatDate(ticket.createdAt)}</span>

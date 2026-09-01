@@ -7,41 +7,52 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="page-dashboard">
+  <div class="ambient ambient--subtle" aria-hidden="true">
+    <div class="ambient__blob ambient__blob--1"></div>
+    <div class="ambient__blob ambient__blob--2"></div>
+  </div>
+
   <div id="dashboardView" class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar__brand">
-        <span class="brand-mark__icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
-            <rect x="2" y="2" width="44" height="44" rx="8" fill="currentColor"/>
-            <path d="M12 16h20v2.5H12V16zm0 8h26v2.5H12V24zm0 8h16v2.5H12V32z" fill="#0c0e14"/>
-            <circle cx="34" cy="33" r="5" fill="none" stroke="#0c0e14" stroke-width="2"/>
+      <a href="dashboard.html" class="brand sidebar__brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#dashLogoGrad)"/>
+            <path d="M12 16h20v2.5H12V16zm0 8h26v2.5H12V24zm0 8h16v2.5H12V32z" fill="#0b1120"/>
+            <circle cx="34" cy="33" r="5" fill="none" stroke="#0b1120" stroke-width="2"/>
+            <defs>
+              <linearGradient id="dashLogoGrad" x1="2" y1="2" x2="46" y2="46">
+                <stop stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
           </svg>
         </span>
-        <span>Ticket Book</span>
-      </div>
+        <span class="brand__name">Ticket Book</span>
+      </a>
 
-      <p class="sidebar__label">Views</p>
+      <p class="sidebar__label">Queue</p>
       <nav class="sidebar__nav" aria-label="Ticket filters">
         <button type="button" class="nav-item nav-item--active" data-filter="all">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span class="nav-item__dot"></span>
           All tickets
           <span class="nav-badge" id="navCountAll">0</span>
         </button>
         <button type="button" class="nav-item" data-filter="open">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span class="nav-item__dot nav-item__dot--open"></span>
           Open
           <span class="nav-badge" id="navCountOpen">0</span>
         </button>
         <button type="button" class="nav-item" data-filter="in-progress">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span class="nav-item__dot nav-item__dot--progress"></span>
           In progress
           <span class="nav-badge" id="navCountProgress">0</span>
         </button>
         <button type="button" class="nav-item" data-filter="resolved">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span class="nav-item__dot nav-item__dot--resolved"></span>
           Resolved
           <span class="nav-badge" id="navCountResolved">0</span>
         </button>
@@ -62,78 +73,66 @@
     <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
     <main class="dashboard">
-      <section class="welcome-banner" aria-label="Welcome">
-        <div class="welcome-banner__text">
-          <p class="welcome-banner__date" id="welcomeDate"></p>
-          <h2 class="welcome-banner__greeting" id="welcomeGreeting">Good morning</h2>
-        </div>
-        <button type="button" class="btn btn--primary" id="newTicketBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          New ticket
-        </button>
-      </section>
-
-      <header class="dashboard__header">
-        <div class="dashboard__header-left">
+      <header class="topbar">
+        <div class="topbar__left">
           <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div>
-            <h1 id="pageTitle">All tickets</h1>
-            <p class="dashboard__subtitle" id="pageSubtitle">Overview of your workspace</p>
+            <p class="topbar__date" id="welcomeDate"></p>
+            <h1 class="topbar__greeting" id="welcomeGreeting">Good morning</h1>
           </div>
         </div>
-        <div class="dashboard__header-actions">
+        <div class="topbar__actions">
           <div class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="search" id="searchInput" placeholder="Search tickets…" aria-label="Search tickets">
           </div>
-          <label class="select-wrap select-wrap--inline">
+          <label class="select-wrap">
             <span class="sr-only">Sort by</span>
             <select id="sortSelect" aria-label="Sort tickets">
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
               <option value="priority">Priority</option>
             </select>
           </label>
+          <button type="button" class="btn btn--primary" id="newTicketBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New ticket
+          </button>
         </div>
       </header>
 
+      <div class="page-head">
+        <div>
+          <h2 id="pageTitle">All tickets</h2>
+          <p id="pageSubtitle">Overview of your workspace</p>
+        </div>
+      </div>
+
       <section class="stats-grid" aria-label="Ticket statistics">
         <article class="stat-card">
-          <div class="stat-card__icon stat-card__icon--total" aria-hidden="true">∑</div>
-          <div>
-            <span class="stat-card__label">Total</span>
-            <span class="stat-card__value" id="statTotal">0</span>
-          </div>
+          <span class="stat-card__label">Total</span>
+          <span class="stat-card__value" id="statTotal">0</span>
         </article>
         <article class="stat-card stat-card--open">
-          <div class="stat-card__icon stat-card__icon--open" aria-hidden="true">○</div>
-          <div>
-            <span class="stat-card__label">Open</span>
-            <span class="stat-card__value" id="statOpen">0</span>
-          </div>
+          <span class="stat-card__label">Open</span>
+          <span class="stat-card__value" id="statOpen">0</span>
         </article>
         <article class="stat-card stat-card--progress">
-          <div class="stat-card__icon stat-card__icon--progress" aria-hidden="true">◐</div>
-          <div>
-            <span class="stat-card__label">In progress</span>
-            <span class="stat-card__value" id="statProgress">0</span>
-          </div>
+          <span class="stat-card__label">In progress</span>
+          <span class="stat-card__value" id="statProgress">0</span>
         </article>
         <article class="stat-card stat-card--resolved">
-          <div class="stat-card__icon stat-card__icon--resolved" aria-hidden="true">✓</div>
-          <div>
-            <span class="stat-card__label">Resolved</span>
-            <span class="stat-card__value" id="statResolved">0</span>
-          </div>
+          <span class="stat-card__label">Resolved</span>
+          <span class="stat-card__value" id="statResolved">0</span>
         </article>
       </section>
 
       <section class="ticket-board">
         <div class="ticket-list" id="ticketList" role="list"></div>
         <div class="empty-state hidden" id="emptyState">
-          <div class="empty-state__icon" aria-hidden="true">🎫</div>
+          <div class="empty-state__ring" aria-hidden="true"></div>
           <h3>No tickets found</h3>
           <p>Create your first ticket or adjust your filters.</p>
           <button type="button" class="btn btn--primary" id="emptyNewTicketBtn">Create ticket</button>

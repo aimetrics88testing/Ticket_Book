@@ -7,71 +7,67 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="page-login">
-  <div class="login-bg" aria-hidden="true">
-    <div class="login-bg__orb login-bg__orb--1"></div>
-    <div class="login-bg__orb login-bg__orb--2"></div>
-    <div class="login-bg__grid"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__blob ambient__blob--1"></div>
+    <div class="ambient__blob ambient__blob--2"></div>
+    <div class="ambient__blob ambient__blob--3"></div>
   </div>
 
-  <header class="login-topbar">
-    <a href="index.html" class="brand-mark">
-      <span class="brand-mark__icon" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
-          <rect x="2" y="2" width="44" height="44" rx="8" fill="currentColor"/>
-          <path d="M12 16h20v2.5H12V16zm0 8h26v2.5H12V24zm0 8h16v2.5H12V32z" fill="#0c0e14"/>
-          <circle cx="34" cy="33" r="5" fill="none" stroke="#0c0e14" stroke-width="2"/>
-        </svg>
-      </span>
-      <span class="brand-mark__text">Ticket Book</span>
-    </a>
-  </header>
+  <main id="loginView" class="login-wrap">
+    <div class="login-shell">
+      <aside class="login-shell__visual">
+        <a href="index.html" class="brand">
+          <span class="brand__logo" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#logoGrad)"/>
+              <path d="M12 16h20v2.5H12V16zm0 8h26v2.5H12V24zm0 8h16v2.5H12V32z" fill="#0b1120"/>
+              <circle cx="34" cy="33" r="5" fill="none" stroke="#0b1120" stroke-width="2"/>
+              <defs>
+                <linearGradient id="logoGrad" x1="2" y1="2" x2="46" y2="46">
+                  <stop stop-color="#22d3ee"/>
+                  <stop offset="1" stop-color="#818cf8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand__name">Ticket Book</span>
+        </a>
 
-  <main id="loginView" class="login-main">
-    <section class="login-intro">
-      <p class="login-intro__eyebrow">Issue tracking, refined</p>
-      <h1 class="login-intro__title">Every ticket.<br><em>One clear queue.</em></h1>
-      <p class="login-intro__desc">Manage open issues, assign owners, and track resolution — without the clutter.</p>
-
-      <div class="login-intro__stats">
-        <div class="mini-stat">
-          <span class="mini-stat__value">2.4k+</span>
-          <span class="mini-stat__label">Resolved</span>
+        <div class="login-shell__copy">
+          <p class="eyebrow">Workspace for modern teams</p>
+          <h1>Ship fixes faster.<br>Miss nothing.</h1>
+          <p class="lead">Issues are Tracked accordingly per say </p>
         </div>
-        <div class="mini-stat">
-          <span class="mini-stat__value">98%</span>
-          <span class="mini-stat__label">SLA hit rate</span>
-        </div>
-        <div class="mini-stat">
-          <span class="mini-stat__value">12m</span>
-          <span class="mini-stat__label">Avg. response</span>
-        </div>
-      </div>
 
-      <ul class="login-intro__features">
-        <li>
-          <span class="feature-dot" aria-hidden="true"></span>
-          Real-time status updates
-        </li>
-        <li>
-          <span class="feature-dot" aria-hidden="true"></span>
-          Priority-based sorting
-        </li>
-        <li>
-          <span class="feature-dot" aria-hidden="true"></span>
-          Team assignment &amp; search
-        </li>
-      </ul>
-    </section>
+        <ul class="pill-list">
+          <li class="pill">Live status sync</li>
+          <li class="pill">Smart filters</li>
+          <li class="pill">Priority queues</li>
+        </ul>
 
-    <section class="login-card" aria-labelledby="loginHeading">
-      <div class="login-card__stub" aria-hidden="true"></div>
-      <div class="login-card__body">
-        <header class="login-card__header">
+        <div class="metric-row">
+          <div class="metric">
+            <strong>2.4k+</strong>
+            <span>Closed</span>
+          </div>
+          <div class="metric">
+            <strong>98%</strong>
+            <span>SLA</span>
+          </div>
+          <div class="metric">
+            <strong>12m</strong>
+            <span>Response</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="login-shell__form" aria-labelledby="loginHeading">
+        <header class="form-header">
           <h2 id="loginHeading">Sign in</h2>
-          <p>Access your workspace</p>
+          <p>Welcome back — Please enter your credentials</p>
         </header>
 
         <form class="login-form" id="loginForm" novalidate>
@@ -96,20 +92,20 @@
           <div class="form-row">
             <label class="checkbox-label">
               <input type="checkbox" id="remember" name="remember">
-              <span>Remember me</span>
+              <span>Remember me for 30 days</span>
             </label>
-            <button type="button" class="link-btn">Forgot password?</button>
+            <button type="button" class="link-btn">Forgot your Password?</button>
           </div>
 
-          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">Sign in</button>
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">Continue to dashboard</button>
           <p class="form-message hidden" id="formMessage" role="status"></p>
         </form>
 
-        <footer class="login-card__footer">
-          <p>No account? <button type="button" class="link-btn">Contact admin</button></p>
+        <footer class="form-footer">
+          <p>Need access? <button type="button" class="link-btn">Contact admin</button></p>
         </footer>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <script src="shared.js"></script>
