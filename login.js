@@ -1,3 +1,4 @@
+// --- DOM references ---
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
@@ -7,6 +8,37 @@ const formMessage = document.getElementById("formMessage");
 const submitBtn = document.getElementById("submitBtn");
 const togglePassword = document.getElementById("togglePassword");
 
+// --- User validation ---
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validatePassword(password) {
+  return password.length >= 6;
+}
+
+function validateUser(email, password) {
+  const errors = {};
+
+  if (!email) {
+    errors.email = "Email is required.";
+  } else if (!validateEmail(email)) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  if (!password) {
+    errors.password = "Password is required.";
+  } else if (!validatePassword(password)) {
+    errors.password = "Password must be at least 6 characters.";
+  }
+
+  return {
+    isValid: Object.keys(errors).length === 0,
+    errors,
+  };
+}
+
+// --- Form helpers ---
 function clearLoginErrors() {
   emailError.textContent = "";
   passwordError.textContent = "";
@@ -26,10 +58,12 @@ function applyLoginErrors(errors) {
   }
 }
 
+// --- Session redirect ---
 if (TicketBook.getSession()?.email) {
   window.location.href = "dashboard.html";
 }
 
+// --- Event handlers ---
 togglePassword.addEventListener("click", () => {
   const isPassword = passwordInput.type === "password";
   passwordInput.type = isPassword ? "text" : "password";
@@ -46,7 +80,7 @@ loginForm.addEventListener("submit", async (event) => {
   const password = passwordInput.value;
   const remember = document.getElementById("remember").checked;
 
-  const { isValid, errors } = TicketBook.validateUser(email, password);
+  const { isValid, errors } = validateUser(email, password);
   if (!isValid) {
     applyLoginErrors(errors);
     return;
@@ -60,32 +94,3 @@ loginForm.addEventListener("submit", async (event) => {
   TicketBook.setSession(email, remember);
   window.location.href = "dashboard.html";
 });
-
-function validateEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
-
-function validatePassword(password) { 
-  return password.length >= 6;
-}
-
-function validateUser(email, password) {
-  const errors = {};
-  if (!email) {
-    errors.email = "Email is required.";
-  } else if (!validateEmail(email)) {
-    errors.email = "Enter a valid email address.";
-  }
-  if (!password) {
-    errors.password = "Password is required.";
-  } else if (!validatePassword(password)) {
-    errors.password = "Password must be at least 6 characters.";
-  }
-}
-
-# Ask the user for their name
-name = input("What is your name? ")
-
-# Print a friendly greeting
-print(f"Hello, {name}! Welcome to coding.")
