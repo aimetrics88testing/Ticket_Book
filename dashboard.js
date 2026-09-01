@@ -25,8 +25,28 @@ if (!session?.email) {
   userEmail.textContent = session.email;
   userName.textContent = session.email.split("@")[0].replace(/[._-]/g, " ");
   userAvatar.textContent = TicketBook.getInitials(session.email);
+  initWelcome(session.email);
   tickets = TicketBook.loadTickets();
   renderTickets();
+}
+
+function initWelcome(email) {
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const name = email.split("@")[0].replace(/[._-]/g, " ");
+  const greetingEl = document.getElementById("welcomeGreeting");
+  const dateEl = document.getElementById("welcomeDate");
+
+  if (greetingEl) {
+    greetingEl.textContent = `${greeting}, ${name}`;
+  }
+  if (dateEl) {
+    dateEl.textContent = new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+    }).format(new Date());
+  }
 }
 
 function updateStats() {
@@ -88,13 +108,15 @@ function renderTickets() {
   ticketList.innerHTML = filtered
     .map(
       (ticket) => `
-    <article class="ticket-card" role="listitem" data-id="${ticket.id}">
-      <div class="ticket-card__top">
-        <span class="ticket-card__id">${ticket.id}</span>
-        <span class="badge badge--${ticket.priority}">${ticket.priority}</span>
+    <article class="ticket-card ticket-card--${ticket.priority}" role="listitem" data-id="${ticket.id}">
+      <div class="ticket-card__main">
+        <div class="ticket-card__top">
+          <span class="ticket-card__id">${ticket.id}</span>
+          <span class="badge badge--${ticket.priority}">${ticket.priority}</span>
+        </div>
+        <h3 class="ticket-card__title">${TicketBook.escapeHtml(ticket.title)}</h3>
+        <p class="ticket-card__desc">${TicketBook.escapeHtml(ticket.description)}</p>
       </div>
-      <h3 class="ticket-card__title">${TicketBook.escapeHtml(ticket.title)}</h3>
-      <p class="ticket-card__desc">${TicketBook.escapeHtml(ticket.description)}</p>
       <div class="ticket-card__meta">
         <span class="badge badge--status badge--${ticket.status.replace("-", "")}">${TicketBook.statusLabel(ticket.status)}</span>
         ${ticket.assignee ? `<span class="ticket-card__assignee">${TicketBook.escapeHtml(ticket.assignee)}</span>` : ""}

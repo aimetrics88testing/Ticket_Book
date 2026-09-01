@@ -7,63 +7,71 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-  <div id="loginView" class="view view--active">
-    <section class="login-hero">
-      <div class="login-hero__content">
-        <div class="brand-mark">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="44" height="44" rx="6" fill="#E8FF5A" stroke="#FAFAF8" stroke-width="1.5"/>
-            <path d="M12 16h20v2.5H12V16zm0 8h26v2.5H12V24zm0 8h16v2.5H12V32z" fill="#141414"/>
-            <circle cx="34" cy="33" r="5" fill="none" stroke="#141414" stroke-width="2"/>
-          </svg>
-          <span>Ticket Book</span>
-        </div>
-        <h1 class="login-hero__title">Track every issue.<br><em>Close nothing out.</em></h1>
-        <p class="login-hero__desc">A focused workspace for teams who need clarity on what's open, who's on it, and what ships next.</p>
-        <ul class="login-hero__stats">
-          <li><strong>2.4k+</strong><span>Tickets resolved</span></li>
-          <li><strong>98%</strong><span>SLA compliance</span></li>
-          <li><strong>12m</strong><span>Avg. response</span></li>
-        </ul>
+<body class="page-login">
+  <div class="login-bg" aria-hidden="true">
+    <div class="login-bg__orb login-bg__orb--1"></div>
+    <div class="login-bg__orb login-bg__orb--2"></div>
+    <div class="login-bg__grid"></div>
+  </div>
 
-        <section class="login-features" aria-label="Platform features">
-          <h2 class="login-features__title">Why teams choose Ticket Book</h2>
-          <ul class="login-features__list">
-            <li class="login-features__item">
-              <span class="login-features__icon" aria-hidden="true">◎</span>
-              <div>
-                <strong>Real-time tracking</strong>
-                <p>See status updates as your team works through the queue.</p>
-              </div>
-            </li>
-            <li class="login-features__item">
-              <span class="login-features__icon" aria-hidden="true">◈</span>
-              <div>
-                <strong>Smart prioritization</strong>
-                <p>Sort by urgency and keep high-impact issues front and center.</p>
-              </div>
-            </li>
-            <li class="login-features__item">
-              <span class="login-features__icon" aria-hidden="true">◇</span>
-              <div>
-                <strong>Team visibility</strong>
-                <p>Assign owners and know who is handling every ticket.</p>
-              </div>
-            </li>
-          </ul>
-        </section>
+  <header class="login-topbar">
+    <a href="index.html" class="brand-mark">
+      <span class="brand-mark__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+          <rect x="2" y="2" width="44" height="44" rx="8" fill="currentColor"/>
+          <path d="M12 16h20v2.5H12V16zm0 8h26v2.5H12V24zm0 8h16v2.5H12V32z" fill="#0c0e14"/>
+          <circle cx="34" cy="33" r="5" fill="none" stroke="#0c0e14" stroke-width="2"/>
+        </svg>
+      </span>
+      <span class="brand-mark__text">Ticket Book</span>
+    </a>
+  </header>
+
+  <main id="loginView" class="login-main">
+    <section class="login-intro">
+      <p class="login-intro__eyebrow">Issue tracking, refined</p>
+      <h1 class="login-intro__title">Every ticket.<br><em>One clear queue.</em></h1>
+      <p class="login-intro__desc">Manage open issues, assign owners, and track resolution — without the clutter.</p>
+
+      <div class="login-intro__stats">
+        <div class="mini-stat">
+          <span class="mini-stat__value">2.4k+</span>
+          <span class="mini-stat__label">Resolved</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat__value">98%</span>
+          <span class="mini-stat__label">SLA hit rate</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat__value">12m</span>
+          <span class="mini-stat__label">Avg. response</span>
+        </div>
       </div>
-      <div class="login-hero__glow"></div>
+
+      <ul class="login-intro__features">
+        <li>
+          <span class="feature-dot" aria-hidden="true"></span>
+          Real-time status updates
+        </li>
+        <li>
+          <span class="feature-dot" aria-hidden="true"></span>
+          Priority-based sorting
+        </li>
+        <li>
+          <span class="feature-dot" aria-hidden="true"></span>
+          Team assignment &amp; search
+        </li>
+      </ul>
     </section>
 
-    <section class="login-panel">
-      <div class="login-panel__inner">
-        <header class="login-panel__header">
-          <h2>Welcome back</h2>
-          <p>Sign in to your workspace</p>
+    <section class="login-card" aria-labelledby="loginHeading">
+      <div class="login-card__stub" aria-hidden="true"></div>
+      <div class="login-card__body">
+        <header class="login-card__header">
+          <h2 id="loginHeading">Sign in</h2>
+          <p>Access your workspace</p>
         </header>
 
         <form class="login-form" id="loginForm" novalidate>
@@ -97,39 +105,12 @@
           <p class="form-message hidden" id="formMessage" role="status"></p>
         </form>
 
-        <section class="login-quickstart" aria-label="Getting started">
-          <h2 class="login-quickstart__title">Getting started</h2>
-          <ol class="login-quickstart__steps">
-            <li class="login-quickstart__step">
-              <span class="login-quickstart__num">1</span>
-              <div>
-                <strong>Sign in</strong>
-                <p>Use your work email and password to access your workspace.</p>
-              </div>
-            </li>
-            <li class="login-quickstart__step">
-              <span class="login-quickstart__num">2</span>
-              <div>
-                <strong>Review your queue</strong>
-                <p>Filter open, in-progress, and resolved tickets from the sidebar.</p>
-              </div>
-            </li>
-            <li class="login-quickstart__step">
-              <span class="login-quickstart__num">3</span>
-              <div>
-                <strong>Create or update tickets</strong>
-                <p>Add new issues, assign teammates, and track progress to resolution.</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <footer class="login-panel__footer">
+        <footer class="login-card__footer">
           <p>No account? <button type="button" class="link-btn">Contact admin</button></p>
         </footer>
       </div>
     </section>
-  </div>
+  </main>
 
   <script src="shared.js"></script>
   <script src="login.js"></script>
