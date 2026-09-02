@@ -1117,3 +1117,143 @@ body {
   color: var(--text-faint);
   flex-shrink: 0;
 }
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+   ══════════════════════════════════════ */
+.testimonials {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  margin: 2.5rem auto 3rem;
+  padding: 0 1.25rem;
+  animation: float-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.testimonials__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.testimonials__eyebrow svg {
+  color: var(--amber);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+/* ── Single card ── */
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+/* subtle top-left quote mark decoration */
+.testimonial-card::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.2rem;
+  left: 0.9rem;
+  font-size: 4.5rem;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: rgba(167, 139, 250, 0.1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(167, 139, 250, 0.28);
+  transform: translateY(-3px);
+  box-shadow: var(--glow);
+}
+
+/* stars */
+.testimonial-card__stars {
+  display: flex;
+  gap: 0.2rem;
+  color: var(--amber);
+}
+
+/* quote */
+.testimonial-card__quote {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  font-style: normal;
+  flex: 1;
+}
+
+/* author row */
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.testimonial-card__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #fb7185);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.testimonial-card__author strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.testimonial-card__author span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  margin-top: 0.05rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials {
+    margin: 1.75rem auto 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial-card {
+    padding: 1rem 1.1rem;
+  }
+}
