@@ -18,23 +18,13 @@
         <span class="brand__mark" aria-hidden="true"></span>
         <span class="brand__name">Ticket Book</span>
       </a>
-      <nav class="site-nav__links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#pricing">Pricing</a>
-        <a href="offer.html" style="color: var(--coral);">Offers</a>
-        <a href="#about">About</a>
-      </nav>
       <div class="site-nav__actions">
-        <a href="#signin" class="btn btn--ghost btn--sm">Sign in</a>
-        <a href="#signin" class="btn btn--primary btn--sm">Get started</a>
+        <a href="#signin" class="btn btn--primary btn--sm">Sign in</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero: one composition — brand, headline, line, CTA, visual -->
     <section class="hero" aria-label="Hero">
       <div class="hero__plane" aria-hidden="true">
         <div class="hero__plane-glow"></div>
@@ -57,19 +47,17 @@
           Ticket Book
         </p>
         <h1>Clear queues.<br>Closed tickets.</h1>
-        <p class="hero__lede">A focused workspace to triage, assign, and resolve issues — without the clutter.</p>
+        <p class="hero__lede">Triage, assign, and resolve issues — without the clutter.</p>
         <div class="hero__cta">
-          <a href="#signin" class="btn btn--primary btn--lg">Start free</a>
-          <a href="#how-it-works" class="btn btn--ghost btn--lg">See how it works</a>
+          <a href="#signin" class="btn btn--primary btn--lg">Sign in</a>
         </div>
       </div>
     </section>
 
-    <!-- Sign in -->
     <section class="signin" id="signin" aria-labelledby="loginHeading">
       <div class="signin__intro">
         <h2>Welcome back</h2>
-        <p>Sign in to open your queue and pick up where you left off.</p>
+        <p>Sign in to open your workspace.</p>
       </div>
 
       <form class="login-form" id="loginForm" novalidate>
@@ -103,156 +91,8 @@
 
         <button type="submit" class="btn btn--primary btn--full" id="submitBtn">Continue to dashboard</button>
         <p class="form-message hidden" id="formMessage" role="status"></p>
-
         <p class="signin__foot">No account? <button type="button" class="link-btn">Contact admin</button></p>
       </form>
-    </section>
-
-    <!-- Features -->
-    <section class="section" id="features" aria-labelledby="featuresHeading">
-      <p class="section__kicker">Features</p>
-      <h2 id="featuresHeading">Built for how teams ship</h2>
-      <p class="section__lede">Everything you need to move work — nothing you don’t.</p>
-
-      <ul class="feature-list">
-        <li>
-          <strong>Live status</strong>
-          <span>Updates land for everyone the moment a ticket changes.</span>
-        </li>
-        <li>
-          <strong>Smart filters</strong>
-          <span>Slice by priority, assignee, or status in one click.</span>
-        </li>
-        <li>
-          <strong>Priority queues</strong>
-          <span>High-severity issues stay visible until they’re closed.</span>
-        </li>
-        <li>
-          <strong>Clear ownership</strong>
-          <span>Assign people, see who’s on it, keep the loop closed.</span>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section--band"-id="pricing">
-      <h2>Ready to clear the queue?</h2>
-      <p>Free to begin. No Cards</p>
-      <a href="signin.html" class="btn btn--primary btn--lg">Start for free</a>
-    </section>->
-
-    <!-- How it works -->
-    <section class="section" id="how-it-works" aria-labelledby="howHeading">
-      <p class="section__kicker">How it works</p>
-      <h2 id="howHeading">Three steps to a clear queue</h2>
-      <p class="section__lede">From first sign-in to closed tickets — no setup maze.</p>
-
-      <ol class="steps">
-        <li class="steps__item">
-          <span class="steps__num" aria-hidden="true">01</span>
-          <div>
-            <h3>Sign in to your workspace</h3>
-            <p>Use your work email. Your queue, filters, and assignees load instantly.</p>
-          </div>
-        </li>
-        <li class="steps__item">
-          <span class="steps__num" aria-hidden="true">02</span>
-          <div>
-            <h3>Triage and assign</h3>
-            <p>Set priority, pick an owner, and keep high-severity issues at the top.</p>
-          </div>
-        </li>
-        <li class="steps__item">
-          <span class="steps__num" aria-hidden="true">03</span>
-          <div>
-            <h3>Track to done</h3>
-            <p>Move tickets through open → in progress → resolved. Everyone sees the same status.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Reviews -->
-    <section class="section section--band" id="reviews" aria-labelledby="reviewsHeading">
-      <p class="section__kicker">Reviews</p>
-      <h2 id="reviewsHeading">Teams that switched stay</h2>
-      <p class="section__lede">Engineering, support, and product share one queue.</p>
-
-      <div class="quote-rail">
-        <blockquote>
-          <p>“Priority queues alone saved us hours every sprint.”</p>
-          <footer>Sarah Reeves · Engineering Lead, Novo</footer>
-        </blockquote>
-        <blockquote>
-          <p>“Our support team onboarded in one afternoon.”</p>
-          <footer>James Mwangi · Head of Support, Relay</footer>
-        </blockquote>
-        <blockquote>
-          <p>“Zero missed escalations since we switched.”</p>
-          <footer>Lena Petrov · Product Manager, Stackr</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section class="section" id="pricing" aria-labelledby="pricingHeading">
-      <p class="section__kicker">Pricing</p>
-      <h2 id="pricingHeading">Start free. Scale when ready.</h2>
-      <p class="section__lede">No card required to try the workspace.</p>
-
-      <div class="price-row">
-        <article class="price">
-          <h3>Free</h3>
-          <p class="price__amt"><strong>$0</strong> / mo</p>
-          <ul>
-            <li>50 tickets</li>
-            <li>2 members</li>
-            <li>Basic filters</li>
-          </ul>
-          <a href="#signin" class="btn btn--ghost btn--full">Get started</a>
-        </article>
-        <article class="price price--focus">
-          <p class="price__tag">Popular</p>
-          <h3>Pro</h3>
-          <p class="price__amt"><strong>$12</strong> / mo</p>
-          <ul>
-            <li>Unlimited tickets</li>
-            <li>20 members</li>
-            <li>SLA + priority queues</li>
-          </ul>
-          <a href="#signin" class="btn btn--primary btn--full">Start trial</a>
-        </article>
-        <article class="price">
-          <h3>Enterprise</h3>
-          <p class="price__amt"><strong>Custom</strong></p>
-          <ul>
-            <li>SSO &amp; audit logs</li>
-            <li>Unlimited seats</li>
-            <li>Dedicated support</li>
-          </ul>
-          <a href="mailto:hello@ticketbook.app" class="btn btn--ghost btn--full">Contact sales</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about" aria-labelledby="aboutHeading">
-      <p class="section__kicker">About</p>
-      <h2 id="aboutHeading">Made by people tired of bloated trackers</h2>
-      <p class="section__lede about__copy">
-        Ticket Book began as an internal tool in 2024. We wanted something lean —
-        triage fast, assign clearly, close cleanly. Today hundreds of teams use it every day.
-      </p>
-      <dl class="about__stats">
-        <div><dt>2024</dt><dd>Founded</dd></div>
-        <div><dt>8</dt><dd>People</dd></div>
-        <div><dt>500+</dt><dd>Teams</dd></div>
-      </dl>
-    </section>
-
-    <section class="close-band" aria-label="Call to action">
-      <h2>Ready to clear the queue?</h2>
-      <p>Free to start. No credit card.</p>
-      <a href="#signin" class="btn btn--primary btn--lg">Get started free</a>
     </section>
   </main>
 
@@ -262,11 +102,6 @@
       <span class="brand__name">Ticket Book</span>
     </a>
     <p>&copy; 2026 Ticket Book</p>
-    <nav aria-label="Footer">
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-      <a href="#">Status</a>
-    </nav>
   </footer>
 
   <script src="shared.js"></script>
