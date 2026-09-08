@@ -1762,3 +1762,11 @@ img  { display: block; max-width: 100%; }
   .close-band {border-radius: var(--radius-sm); margin}
   .menu-toggle { display: inline};
 }
+
+@media screen {
+  animation: .about__copy;
+  .close-band: {border-radius: var(-o-animation: ;);}
+  .close-band: {.badge--resolved}
+  ..about__stats: {.app-shell}
+  .brand--hero: .about__copy::after
+}
